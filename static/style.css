@@ -1,0 +1,1253 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ==============================
+   GLOBAL RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #050709;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+}
+
+/* ==============================
+   MAIN CALCULATOR
+================================ */
+
+.calculator {
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    background: #101519;
+    border: 1px solid #1e3335;
+    border-radius: 24px;
+    box-shadow:
+        0 0 20px rgba(0,255,200,0.08),
+        0 0 60px rgba(0,255,200,0.04);
+}
+
+/* ==============================
+   HEADER
+================================ */
+
+.calc-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.calc-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.calc-header h2 span {
+    color: #00ffc8;
+    text-shadow: 0 0 12px #00ffc8;
+}
+
+.calc-header p {
+    margin-top: 6px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #71858a;
+}
+
+/* ==============================
+   CALCULATOR TYPE NAVIGATION
+================================ */
+
+.calculator-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin: 25px 0 22px;
+    padding: 5px;
+    background: #080e11;
+    border: 1px solid #1c3435;
+    border-radius: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.calculator-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.calc-tab {
+    flex: 1 0 auto;
+    min-width: 75px;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #71858a;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.calc-tab:hover {
+    color: #00ffc8;
+    background: rgba(0,255,200,0.06);
+}
+
+.calc-tab.active {
+    color: #04130f;
+    background: #00ffc8;
+    box-shadow:
+        0 0 10px rgba(0,255,200,0.35),
+        0 0 22px rgba(0,255,200,0.12);
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   BASIC DISPLAY
+================================ */
+
+.display {
+    background: #080d10;
+    border: 1px solid #1c3435;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 22px;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: right;
+}
+
+#history {
+    min-height: 20px;
+    font-size: 12px;
+    color: #71858a;
+    transition: opacity 0.15s ease;
+}
+
+#screen {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ffc8;
+    text-align: right;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    transition: opacity 0.1s ease;
+}
+
+/* ==============================
+   BASIC BUTTON GRID
+================================ */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.buttons button {
+    width: 100%;
+    min-width: 0;
+    height: 65px;
+    border: 1px solid #263436;
+    border-radius: 14px;
+    background: #171f23;
+    color: #e8f5f3;
+    font-size: 19px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.buttons button:hover {
+    background: #253638;
+    border-color: #00ffc8;
+    box-shadow: 0 0 12px rgba(0,255,200,0.2);
+}
+
+.buttons button:active {
+    transform: scale(0.94);
+}
+
+.buttons .special {
+    color: #ff6b8a;
+    border-color: #4a2835;
+    background: #241820;
+}
+
+.buttons .operator {
+    color: #00ffc8;
+    border-color: #20544b;
+    background: #102522;
+    font-size: 23px;
+}
+
+.buttons .equal {
+    background: #00ffc8;
+    color: #05110e;
+    font-size: 25px;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 0 15px rgba(0,255,200,0.3);
+}
+
+.buttons .equal:hover {
+    background: #72ffe0;
+    box-shadow: 0 0 25px rgba(0,255,200,0.5);
+}
+
+/* ==============================
+   HISTORY SCREEN
+================================ */
+
+#history-view {
+    min-height: 430px;
+    background: #080d10;
+    border: 1px solid #1c3435;
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.history-heading h3 {
+    color: #00ffc8;
+    font-size: 14px;
+}
+
+#clear-history {
+    background: transparent;
+    border: none;
+    color: #ff6b8a;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+#history-list {
+    list-style: none;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+#history-list li {
+    padding: 14px 10px;
+    border-bottom: 1px solid #1c3435;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #a9b9b8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#history-list li:hover:not(.empty-history) {
+    background: #152724;
+    border-radius: 8px;
+}
+
+#history-list strong {
+    color: #00ffc8;
+}
+
+.empty-history {
+    color: #71858a !important;
+    cursor: default !important;
+}
+
+/* ==============================
+   BOTTOM NAVIGATION
+================================ */
+
+.bottom-navigation {
+    margin-top: 20px;
+}
+
+.bottom-navigation button {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #20544b;
+    border-radius: 12px;
+    background: #102522;
+    color: #00ffc8;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.bottom-navigation button:hover {
+    background: #183c34;
+    box-shadow: 0 0 15px rgba(0,255,200,0.2);
+}
+
+#back-toggle {
+    border-color: #4a2835;
+    background: #241820;
+    color: #ff6b8a;
+}
+
+/* ==============================
+   WORKSPACE TRANSITIONS
+================================ */
+
+.calculator-workspace {
+    animation: workspaceEnter 0.35s ease both;
+}
+
+@keyframes workspaceEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coming-soon {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #080d10;
+    border: 1px solid #1c3435;
+    border-radius: 15px;
+    gap: 12px;
+}
+
+.coming-soon h3 {
+    color: #00ffc8;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+}
+
+.coming-soon p {
+    color: #71858a;
+    font-size: 12px;
+}
+
+/* ==============================
+   SCIENTIFIC TOOLBAR
+================================ */
+
+.scientific-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.scientific-toolbar > span {
+    color: #71858a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.angle-switch {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    background: #080d10;
+    border: 1px solid #1c3435;
+    border-radius: 9px;
+}
+
+.angle-btn {
+    border: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    background: transparent;
+    color: #71858a;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.angle-btn.active {
+    background: #00ffc8;
+    color: #061410;
+    box-shadow: 0 0 12px rgba(0,255,200,0.3);
+}
+
+/* ==============================
+   SCIENTIFIC DISPLAY
+================================ */
+
+.scientific-display {
+    margin-bottom: 18px;
+}
+
+#sci-history {
+    min-height: 20px;
+    color: #71858a;
+    font-size: 12px;
+}
+
+#sci-screen {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ffc8;
+    text-align: right;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+/* ==============================
+   SCIENTIFIC FUNCTION GRID
+================================ */
+
+.scientific-functions {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+/* ==============================
+   SCIENTIFIC CONTROL GRID
+================================ */
+
+.scientific-controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+/* ==============================
+   SCIENTIFIC NUMBER GRID
+================================ */
+
+.scientific-number-pad {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+/* Common Scientific Buttons */
+
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    border: 1px solid #263436;
+    border-radius: 11px;
+    background: #171f23;
+    color: #e8f5f3;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Scientific Functions */
+
+.scientific-functions button {
+    color: #00ffc8;
+    background: #102522;
+    border-color: #20544b;
+}
+
+/* Special Controls */
+
+.scientific-controls .special {
+    color: #ff6b8a;
+    background: #241820;
+    border-color: #4a2835;
+}
+
+.scientific-controls .operator,
+.scientific-number-pad .operator {
+    color: #00ffc8;
+    background: #102522;
+    border-color: #20544b;
+}
+
+/* Scientific Equal Button */
+
+.scientific-number-pad .equal {
+    background: #00ffc8;
+    color: #05110e;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(0,255,200,0.3);
+}
+
+/* Scientific Hover Effects */
+
+.scientific-functions button:hover,
+.scientific-controls button:hover,
+.scientific-number-pad button:hover {
+    border-color: #00ffc8;
+    box-shadow: 0 0 12px rgba(0,255,200,0.2);
+}
+
+.scientific-functions button:active,
+.scientific-controls button:active,
+.scientific-number-pad button:active {
+    transform: scale(0.94);
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+footer {
+    text-align: center;
+    margin-top: 22px;
+}
+
+footer p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #526469;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 420px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .calculator {
+        padding: 18px;
+    }
+
+    .calculator-tabs {
+        gap: 3px;
+        margin: 20px 0;
+        padding: 4px;
+    }
+
+    .calc-tab {
+        min-width: 76px;
+        padding: 12px 8px;
+        font-size: 8px;
+    }
+
+    .buttons {
+        gap: 9px;
+    }
+
+    .buttons button {
+        height: 60px;
+        font-size: 17px;
+    }
+
+    #screen {
+        font-size: 25px;
+    }
+
+    .scientific-functions,
+    .scientific-controls,
+    .scientific-number-pad {
+        gap: 7px;
+    }
+
+    .scientific-functions button,
+    .scientific-controls button,
+    .scientific-number-pad button {
+        height: 51px;
+        font-size: 12px;
+    }
+
+    #sci-screen {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 340px) {
+
+    .buttons {
+        gap: 6px;
+    }
+
+    .buttons button {
+        height: 52px;
+    }
+
+    .scientific-functions,
+    .scientific-controls,
+    .scientific-number-pad {
+        gap: 5px;
+    }
+
+    .scientific-functions button,
+    .scientific-controls button,
+    .scientific-number-pad button {
+        height: 45px;
+        font-size: 10px;
+    }
+}
+
+
+
+/* =================================
+   UNIT CONVERTER
+================================= */
+
+.converter-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.converter-header h3 {
+    color: #00f5ff;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.converter-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+#conversion-category,
+.converter-input select,
+.converter-input input {
+    width: 100%;
+    padding: 14px;
+    background: #101a22;
+    color: #fff;
+    border: 1px solid #17404a;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.converter-input {
+    margin-top: 18px;
+}
+
+.converter-input label {
+    display: block;
+    color: #00f5ff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+#conversion-result {
+    background: #07151b;
+    border: 1px solid #00f5ff;
+    color: #00f5ff;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    min-height: 55px;
+}
+
+
+/* =================================
+   FINANCE CALCULATOR
+================================= */
+
+.finance-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.finance-header h3 {
+    color: #00f5ff;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.finance-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+.finance-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.finance-tab {
+    padding: 12px 6px;
+    border: 1px solid #17404a;
+    border-radius: 9px;
+    background: #101a22;
+    color: #aaa;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.finance-tab.active {
+    background: #00f5ff;
+    color: #061216;
+    border-color: #00f5ff;
+    box-shadow: 0 0 14px #00f5ff55;
+}
+
+.finance-panel {
+    animation: financeFade 0.3s ease;
+}
+
+.finance-panel h4 {
+    color: #fff;
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+.finance-panel input,
+.finance-panel select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #101a22;
+    color: #fff;
+    border: 1px solid #17404a;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.finance-panel input:focus,
+.finance-panel select:focus {
+    border-color: #00f5ff;
+    box-shadow: 0 0 8px #00f5ff33;
+}
+
+.finance-panel > button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: #00f5ff;
+    color: #061216;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.finance-panel > button:hover {
+    box-shadow: 0 0 18px #00f5ff88;
+    transform: translateY(-2px);
+}
+
+#emi-result,
+#interest-result,
+#gst-result {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #17404a;
+    border-radius: 10px;
+    background: #07151b;
+    color: #00f5ff;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+@keyframes financeFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* THEME TOGGLE */
+.calc-header {
+    position: relative;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #252525;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* LIGHT MODE */
+body.light-mode {
+    background: #eeeeee;
+    color: #222;
+}
+
+body.light-mode .calculator {
+    background: #ffffff;
+    border-color: #dddddd;
+    box-shadow: 0 8px 25px #00000018;
+}
+
+body.light-mode .calc-header h2 {
+    color: #222;
+}
+
+body.light-mode .calc-header h2 span {
+    color: #333;
+    text-shadow: none;
+}
+
+body.light-mode .calc-header p,
+body.light-mode .scientific-toolbar > span {
+    color: #888;
+}
+
+body.light-mode .calculator-tabs,
+body.light-mode .display,
+body.light-mode #history-view,
+body.light-mode .angle-switch {
+    background: #f5f5f5;
+    border-color: #e2e2e2;
+}
+
+body.light-mode .calc-tab {
+    color: #777;
+}
+
+body.light-mode .calc-tab.active {
+    background: #222;
+    color: #fff;
+    box-shadow: none;
+}
+
+body.light-mode #screen,
+body.light-mode #sci-screen {
+    color: #111;
+}
+
+body.light-mode #history,
+body.light-mode #sci-history {
+    color: #888;
+}
+
+body.light-mode .buttons button,
+body.light-mode .scientific-functions button,
+body.light-mode .scientific-controls button,
+body.light-mode .scientific-number-pad button {
+    background: #f1f1f1;
+    color: #222;
+    border-color: #e5e5e5;
+}
+
+body.light-mode .buttons .operator,
+body.light-mode .scientific-controls .operator,
+body.light-mode .scientific-number-pad .operator {
+    background: #f6a033;
+    color: white;
+    border-color: #f6a033;
+}
+
+body.light-mode .buttons .special,
+body.light-mode .scientific-controls .special {
+    background: #f5dede;
+    color: #c62828;
+    border-color: #f5dede;
+}
+
+body.light-mode .buttons .equal,
+body.light-mode .scientific-number-pad .equal {
+    background: #16b85b;
+    color: white;
+    box-shadow: none;
+    border: none;
+}
+
+body.light-mode .scientific-functions button {
+    background: #f1f1f1;
+    color: #333;
+    border-color: #e5e5e5;
+}
+
+body.light-mode .angle-btn {
+    color: #777;
+}
+
+body.light-mode .angle-btn.active {
+    background: #222;
+    color: white;
+    box-shadow: none;
+}
+
+body.light-mode #history-list li {
+    color: #444;
+    border-color: #eee;
+}
+
+body.light-mode #history-list strong {
+    color: #222;
+}
+
+body.light-mode .finance-panel input,
+body.light-mode .finance-panel select,
+body.light-mode #conversion-category,
+body.light-mode .converter-input input,
+body.light-mode .converter-input select {
+    background: #f5f5f5;
+    color: #222;
+    border-color: #ddd;
+}
+
+body.light-mode #conversion-result,
+body.light-mode #emi-result,
+body.light-mode #interest-result,
+body.light-mode #gst-result {
+    background: #f5f5f5;
+    color: #222;
+    border-color: #ddd;
+}
+
+body.light-mode .coming-soon {
+    background: #f5f5f5;
+    border-color: #ddd;
+}
+
+body.light-mode .coming-soon h3,
+body.light-mode .finance-header h3,
+body.light-mode .converter-header h3 {
+    color: #222;
+}
+
+body.light-mode .bottom-navigation button {
+    background: #f1f1f1;
+    color: #222;
+    border-color: #ddd;
+}
+
+body.light-mode footer p {
+    color: #999;
+}
+
+body.light-mode .theme-toggle {
+    background: #f1f1f1;
+    color: #222;
+    border-color: #ddd;
+}
+
+
+/* =================================
+   SMOOTH BUTTON ANIMATIONS
+================================= */
+
+.buttons button,
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button,
+.finance-panel > button,
+.finance-tab,
+.calc-tab,
+.angle-btn,
+.bottom-navigation button {
+    transition:
+        transform 0.12s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Press effect */
+.buttons button:active,
+.scientific-functions button:active,
+.scientific-controls button:active,
+.scientific-number-pad button:active,
+.finance-panel > button:active,
+.finance-tab:active,
+.calc-tab:active,
+.angle-btn:active,
+.bottom-navigation button:active {
+    transform: scale(0.92);
+}
+
+/* Keyboard and touch feedback */
+button {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* Smooth theme transition */
+body,
+.calculator,
+.display,
+.calculator-tabs,
+.buttons button,
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =================================
+   DISPLAY UPDATE ANIMATION
+================================= */
+
+@keyframes displayUpdate {
+    0% {
+        opacity: 0.45;
+        transform: translateY(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.display input {
+    animation: displayUpdate 0.16s ease;
+}
+
+#history,
+#sci-history {
+    transition: opacity 0.2s ease;
+}
+
+
+/* =================================
+   CALCULATOR MODE TRANSITIONS
+================================= */
+
+.calculator-workspace,
+#calculator-view,
+#history-view {
+    animation: modeEnter 0.28s ease both;
+}
+
+@keyframes modeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   PREMIUM DISPLAY EFFECT
+================================= */
+
+.display {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.display:focus-within {
+    border-color: #00ffc8;
+    box-shadow: 0 0 12px rgba(0, 255, 200, 0.12);
+}
+
+body.light-mode .display:focus-within {
+    border-color: #f6a033;
+    box-shadow: 0 0 12px rgba(246, 160, 51, 0.12);
+}
+
+#screen,
+#sci-screen {
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =================================
+   PREMIUM CALCULATOR CARD
+================================= */
+
+.calculator {
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.calculator:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+}
+
+body.light-mode .calculator:hover {
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.10);
+}
+
+@media (hover: none) {
+    .calculator:hover {
+        transform: none;
+    }
+}
+
+
+/* =================================
+   BUTTON HOVER POLISH
+================================= */
+
+.buttons button:hover,
+.scientific-functions button:hover,
+.scientific-controls button:hover,
+.scientific-number-pad button:hover {
+    filter: brightness(1.12);
+}
+
+body.light-mode .buttons button:hover,
+body.light-mode .scientific-functions button:hover,
+body.light-mode .scientific-controls button:hover,
+body.light-mode .scientific-number-pad button:hover {
+    filter: brightness(0.96);
+}
+
+/* Smooth focus for keyboard users */
+button:focus-visible {
+    outline: 2px solid #00ffc8;
+    outline-offset: 3px;
+}
+
+body.light-mode button:focus-visible {
+    outline-color: #f6a033;
+}
+
+
+/* =================================
+   THEME TRANSITION POLISH
+================================= */
+
+.calculator,
+.calculator-tabs,
+.display,
+#history-view,
+.angle-switch,
+.buttons button,
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button,
+.theme-toggle {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.2s ease;
+}
+
+.theme-toggle:active {
+    transform: rotate(25deg) scale(0.88);
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+
+/* =================================
+   BUTTON PRESS RIPPLE
+================================= */
+
+.buttons button,
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.buttons button::after,
+.scientific-functions button::after,
+.scientific-controls button::after,
+.scientific-number-pad button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    z-index: -1;
+}
+
+.buttons button:active::after,
+.scientific-functions button:active::after,
+.scientific-controls button:active::after,
+.scientific-number-pad button:active::after {
+    opacity: 0.12;
+    transform: scale(1.5);
+}
+
+/* =================================
+   RESPONSIVE CALCULATOR DISPLAY
+================================= */
+
+#screen,
+#sci-screen {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(18px, 7vw, 30px);
+}
+
+@media (max-width: 420px) {
+    .display {
+        padding: 15px;
+        min-width: 0;
+    }
+}

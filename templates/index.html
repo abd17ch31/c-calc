@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Calculator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    
+<div class="calculator">
+
+    <header class="calc-header">
+        <h2>NEON<span>CALC</span></h2>
+        <p>SMART CALCULATION</p>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+    ☀️
+</button>
+    </header>
+
+
+<!-- Calculator Type Navigation -->
+
+<nav class="calculator-tabs">
+
+    <button class="calc-tab active" data-tab="basic">
+        BASIC
+    </button>
+
+    <button class="calc-tab" data-tab="scientific">
+        SCIENTIFIC
+    </button>
+
+    <button class="calc-tab" data-tab="converter">
+        CONVERTER
+    </button>
+
+    <button class="calc-tab" data-tab="finance">
+        FINANCE
+    </button>
+
+</nav>
+
+
+
+    <!-- Calculator Screen -->
+    <div id="calculator-view">
+
+        <div class="display">
+            <div id="history"></div>
+            <input type="text" id="screen" value="0" readonly>
+        </div>
+
+        <div class="buttons">
+            <button class="special">AC</button>
+            <button class="special">DEL</button>
+            <button class="special">%</button>
+            <button class="operator">÷</button>
+
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button class="operator">×</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button class="operator">−</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button class="operator">+</button>
+
+            <button>00</button>
+            <button>0</button>
+            <button>.</button>
+            <button class="equal">=</button>
+        </div>
+
+    </div>
+
+
+    
+<!-- Scientific Calculator Workspace -->
+
+<!-- Scientific Calculator Workspace -->
+
+<div id="scientific-view" class="calculator-workspace" style="display:none;">
+
+    <!-- Angle Mode -->
+    <div class="scientific-toolbar">
+
+        <span>ANGLE MODE</span>
+
+        <div class="angle-switch">
+            <button class="angle-btn active" data-angle="DEG">DEG</button>
+            <button class="angle-btn" data-angle="RAD">RAD</button>
+        </div>
+
+    </div>
+
+    <!-- Scientific Display -->
+    <div class="display scientific-display">
+
+        <div id="sci-history"></div>
+
+        <input
+            type="text"
+            id="sci-screen"
+            value="0"
+            readonly
+        >
+
+    </div>
+
+    <!-- Scientific Buttons -->
+    
+<!-- Scientific Functions: 5 Columns -->
+<div class="scientific-functions">
+
+    <button data-sci="sin">sin</button>
+    <button data-sci="cos">cos</button>
+    <button data-sci="tan">tan</button>
+    <button data-sci="sqrt">√</button>
+    <button data-sci="square">x²</button>
+
+    <button data-sci="asin">sin⁻¹</button>
+    <button data-sci="acos">cos⁻¹</button>
+    <button data-sci="atan">tan⁻¹</button>
+    <button data-sci="log">log</button>
+    <button data-sci="ln">ln</button>
+
+    <button data-sci="power">xʸ</button>
+    <button data-sci="pi">π</button>
+    <button data-sci="e">e</button>
+    <button data-sci="open">(</button>
+    <button data-sci="close">)</button>
+
+</div>
+
+<!-- Special Controls: 5 Columns -->
+<div class="scientific-controls">
+
+    <button class="special" data-sci="clear">AC</button>
+    <button class="special" data-sci="delete">DEL</button>
+    <button data-sci="factorial">n!</button>
+    <button data-sci="percent">%</button>
+    <button class="operator" data-sci="divide">÷</button>
+
+</div>
+
+<!-- Number Keypad: 4 Columns -->
+<div class="scientific-number-pad">
+
+    <button data-sci="7">7</button>
+    <button data-sci="8">8</button>
+    <button data-sci="9">9</button>
+    <button class="operator" data-sci="multiply">×</button>
+
+    <button data-sci="4">4</button>
+    <button data-sci="5">5</button>
+    <button data-sci="6">6</button>
+    <button class="operator" data-sci="subtract">−</button>
+
+    <button data-sci="1">1</button>
+    <button data-sci="2">2</button>
+    <button data-sci="3">3</button>
+    <button class="operator" data-sci="add">+</button>
+
+    <button data-sci="00">00</button>
+    <button data-sci="0">0</button>
+    <button data-sci="decimal">.</button>
+    <button class="equal" data-sci="calculate">=</button>
+
+</div>
+
+
+</div>
+
+
+<!-- Converter Workspace -->
+<div id="converter-view" class="calculator-workspace" style="display:none;">
+
+    <div class="converter-header">
+        <h3>UNIT CONVERTER</h3>
+        <p>Convert units instantly</p>
+    </div>
+
+    <select id="conversion-category">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+        <option value="area">Area</option>
+        <option value="volume">Volume</option>
+        <option value="speed">Speed</option>
+        <option value="time">Time</option>
+        <option value="data">Data Storage</option>
+    </select>
+
+    <div class="converter-input">
+        <label>FROM</label>
+        <input type="number" id="convert-from-value" placeholder="Enter value">
+        <select id="convert-from-unit"></select>
+    </div>
+
+    <div class="converter-input">
+        <label>TO</label>
+        <select id="convert-to-unit"></select>
+        <div id="conversion-result">0</div>
+    </div>
+
+</div>
+
+<!-- Finance Workspace -->
+<div id="finance-view" class="calculator-workspace">
+
+    <div class="finance-header">
+        <h3>FINANCIAL CALCULATOR</h3>
+        <p>Smart financial calculations</p>
+    </div>
+
+    <div class="finance-tabs">
+        <button class="finance-tab active" data-finance="emi">EMI</button>
+        <button class="finance-tab" data-finance="interest">INTEREST</button>
+        <button class="finance-tab" data-finance="gst">GST</button>
+    </div>
+
+    <div id="emi-calculator" class="finance-panel">
+        <h4>Loan EMI Calculator</h4>
+        <input type="number" id="loan-amount" placeholder="Loan Amount (₹)">
+        <input type="number" id="loan-rate" placeholder="Annual Interest Rate (%)">
+        <input type="number" id="loan-years" placeholder="Loan Duration (Years)">
+        <button id="calculate-emi">CALCULATE EMI</button>
+        <div id="emi-result"></div>
+    </div>
+
+    <div id="interest-calculator" class="finance-panel" style="display:none;">
+        <h4>Interest Calculator</h4>
+        <input type="number" id="interest-principal" placeholder="Principal Amount (₹)">
+        <input type="number" id="interest-rate" placeholder="Annual Interest Rate (%)">
+        <input type="number" id="interest-time" placeholder="Time (Years)">
+
+        <select id="interest-type">
+            <option value="simple">Simple Interest</option>
+            <option value="compound">Compound Interest</option>
+        </select>
+
+        <button id="calculate-interest">CALCULATE</button>
+        <div id="interest-result"></div>
+    </div>
+
+    <div id="gst-calculator" class="finance-panel" style="display:none;">
+        <h4>GST Calculator</h4>
+        <input type="number" id="gst-amount" placeholder="Amount (₹)">
+
+        <select id="gst-rate">
+            <option value="5">GST 5%</option>
+            <option value="12">GST 12%</option>
+            <option value="18" selected>GST 18%</option>
+            <option value="28">GST 28%</option>
+        </select>
+
+        <select id="gst-type">
+            <option value="add">Add GST</option>
+            <option value="remove">Remove GST</option>
+        </select>
+
+        <button id="calculate-gst">CALCULATE GST</button>
+        <div id="gst-result"></div>
+    </div>
+
+</div>
+
+
+    <!-- History Screen -->
+    <div id="history-view" style="display: none;">
+
+        <div class="history-heading">
+            <h3>Calculation History</h3>
+            <button id="clear-history">CLEAR</button>
+        </div>
+
+        <ul id="history-list">
+            <li class="empty-history">No calculations yet</li>
+        </ul>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-navigation">
+
+        <button id="history-toggle">
+            <span>↺</span> HISTORY
+        </button>
+
+        <button id="back-toggle" style="display: none;">
+            ← BACK TO CALCULATOR
+        </button>
+
+    </div>
+
+    <footer>
+        <p>POWERED BY NEON CALC</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjs@14.2.1/lib/browser/math.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+</body>
+</html>
