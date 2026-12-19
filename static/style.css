@@ -1251,3 +1251,214 @@ body.light-mode button:focus-visible {
         min-width: 0;
     }
 }
+
+
+
+/* FIXED APP LAYOUT */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body {
+    padding: 12px;
+}
+
+.calculator {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.calculator::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+/* RESPONSIVE CALCULATOR SIZING */
+
+.calculator {
+    padding: clamp(12px, 2.5vh, 25px);
+}
+
+.calc-header {
+    margin-bottom: clamp(10px, 2vh, 25px);
+}
+
+.calculator-tabs {
+    margin: clamp(10px, 2vh, 25px) 0;
+}
+
+.display {
+    min-height: clamp(65px, 13vh, 105px);
+    padding: clamp(10px, 2vh, 18px);
+    margin-bottom: clamp(10px, 2vh, 22px);
+}
+
+.buttons {
+    gap: clamp(6px, 1.5vh, 12px);
+}
+
+.buttons button {
+    height: clamp(42px, 8vh, 65px);
+}
+
+.scientific-functions,
+.scientific-controls,
+.scientific-number-pad {
+    gap: clamp(5px, 1.2vh, 9px);
+    margin-bottom: clamp(6px, 1.5vh, 12px);
+}
+
+.scientific-functions button,
+.scientific-controls button,
+.scientific-number-pad button {
+    height: clamp(36px, 6.8vh, 54px);
+}
+
+footer {
+    margin-top: clamp(8px, 1.5vh, 22px);
+}
+
+.bottom-navigation {
+    margin-top: clamp(8px, 1.5vh, 20px);
+}
+
+
+
+/* COMPACT CONVERTER MODE */
+
+.converter-header,
+.finance-header {
+    margin-bottom: clamp(8px, 1.5vh, 22px);
+}
+
+.converter-header p,
+.finance-header p {
+    font-size: 11px;
+}
+
+.converter-input {
+    margin-top: clamp(8px, 1.5vh, 18px);
+}
+
+#conversion-category,
+.converter-input select,
+.converter-input input {
+    padding: clamp(8px, 1.5vh, 14px);
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.converter-input label {
+    margin-bottom: 5px;
+}
+
+#conversion-result {
+    padding: 10px;
+    min-height: 42px;
+    font-size: 18px;
+}
+
+/* COMPACT FINANCE MODE */
+
+.finance-tabs {
+    gap: 6px;
+    margin-bottom: clamp(10px, 1.5vh, 22px);
+}
+
+.finance-tab {
+    padding: 9px 5px;
+    font-size: 11px;
+}
+
+.finance-panel h4 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.finance-panel input,
+.finance-panel select {
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.finance-panel > button {
+    padding: 10px;
+    font-size: 12px;
+}
+
+#emi-result,
+#interest-result,
+#gst-result {
+    margin-top: 10px;
+    padding: 10px;
+    line-height: 1.5;
+    font-size: 12px;
+}
+
+
+
+/* COMPACT SCIENTIFIC CALCULATOR */
+
+#scientific-view .scientific-toolbar {
+    margin-bottom: 8px;
+}
+
+#scientific-view .scientific-display {
+    margin-bottom: 10px;
+    min-height: 55px;
+    padding: 8px 12px;
+}
+
+#scientific-view #sci-history {
+    min-height: 14px;
+    font-size: 10px;
+}
+
+#scientific-view #sci-screen {
+    font-size: clamp(18px, 4vh, 25px);
+}
+
+#scientific-view .scientific-functions,
+#scientific-view .scientific-controls,
+#scientific-view .scientific-number-pad {
+    gap: clamp(4px, 0.8vh, 7px);
+    margin-bottom: 7px;
+}
+
+#scientific-view .scientific-functions button,
+#scientific-view .scientific-controls button,
+#scientific-view .scientific-number-pad button {
+    height: clamp(30px, 5vh, 42px);
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+/* EXTRA COMPACT FOR SHORT SCREENS */
+
+@media (max-height: 650px) {
+    #scientific-view .scientific-display {
+        min-height: 45px;
+        margin-bottom: 6px;
+    }
+
+    #scientific-view .scientific-functions button,
+    #scientific-view .scientific-controls button,
+    #scientific-view .scientific-number-pad button {
+        height: 30px;
+        font-size: 11px;
+    }
+
+    #scientific-view .scientific-functions,
+    #scientific-view .scientific-controls,
+    #scientific-view .scientific-number-pad {
+        gap: 4px;
+        margin-bottom: 5px;
+    }
+}
